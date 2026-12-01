@@ -6,7 +6,7 @@ Source repository：[yuandian-ailaw/yuandian_dsh_plugin](https://github.com/yuan
 
 `huayu-yuandian-legal-data` connects the aggregated [Yuandian Open Platform](https://open.chineselaw.com/) MCP endpoint to DeepSeek Harness. It also bundles four official skills for PRC legislation, court cases, company data, and securities compliance.
 
-Unreleased candidate: `0.1.9`. It supports DeepSeek Harness `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3` and requires Node.js `>=24.9.0`.
+Current version: `0.1.9`. It supports DeepSeek Harness `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3` and requires Node.js `>=24.9.0`.
 
 The original project code is MIT-licensed. The bundled skills and brand logo are separately licensed and are not covered by MIT. See [LICENSES.md](./LICENSES.md) before redistributing or modifying package contents.
 
@@ -22,7 +22,7 @@ The original project code is MIT-licensed. The bundled skills and brand logo are
 
 ## Install from npm
 
-The development and validation baseline is DSH `0.2.2-rc.1`. The range admits subsequent candidates and the stable release in the same `0.2.2` series; range matching does not imply runtime validation. For DSH `0.2.1`, use plugin `0.1.7`. Only `0.2.3-alpha.3` is additionally admitted; that host requires Node.js `^24.22.3 || >=26.13.1`. Other 0.2.3 versions require reassessment. Isolated tests passed against RC.5 and Alpha.3; Alpha.3 host startup, settings page and authentication dialog were also checked. Release approval is pending; live service authorization was not tested.
+The development and validation baseline is DSH `0.2.2-rc.1`. The range admits subsequent candidates and the stable release in the same `0.2.2` series; range matching does not imply runtime validation. For DSH `0.2.1`, use plugin `0.1.7`. Only `0.2.3-alpha.3` is additionally admitted; that host requires Node.js `^24.22.3 || >=26.13.1`. Other 0.2.3 versions require reassessment. Isolated tests passed against RC.5 and Alpha.3; Alpha.3 host startup, settings page and authentication dialog were also checked. Live service authorization was not tested.
 
 ```sh
 dsh plugin --profile web add huayu-yuandian-legal-data@0.1.9

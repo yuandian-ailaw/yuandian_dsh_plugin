@@ -6,7 +6,7 @@
 
 `huayu-yuandian-legal-data` 将[元典开放平台](https://open.chineselaw.com/)的聚合 MCP 入口接入 DeepSeek Harness，并随包提供法规、案例、企业和证券合规 4 个官方 Skill。
 
-待发布候选：`0.1.9`。兼容 DeepSeek Harness `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3`，要求 Node.js `>=24.9.0`。
+当前版本：`0.1.9`。兼容 DeepSeek Harness `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3`，要求 Node.js `>=24.9.0`。
 
 项目原创代码采用 MIT License；随包 Skill 和品牌 Logo 使用单独授权，不属于 MIT License。完整边界见 [LICENSES.md](./LICENSES.md)。
 
@@ -27,7 +27,7 @@
 
 ### 从 npm 安装
 
-开发与验证基线为 DSH `0.2.2-rc.1`，兼容范围允许同一 `0.2.2` 系列的后续候选版和正式版；范围匹配不代表已经实测。旧版 DSH `0.2.1` 请使用插件 `0.1.7`；仅额外允许 `0.2.3-alpha.3`；该宿主要求 Node.js `^24.22.3 || >=26.13.1`。其他 `0.2.3` 版本需重新评估。已在 RC.5 与 Alpha.3 隔离测试；Alpha.3 另完成宿主启动及设置页、认证弹窗验收。候选待发布批准，未验证真实服务授权。
+开发与验证基线为 DSH `0.2.2-rc.1`，兼容范围允许同一 `0.2.2` 系列的后续候选版和正式版；范围匹配不代表已经实测。旧版 DSH `0.2.1` 请使用插件 `0.1.7`；仅额外允许 `0.2.3-alpha.3`；该宿主要求 Node.js `^24.22.3 || >=26.13.1`。其他 `0.2.3` 版本需重新评估。已在 RC.5 与 Alpha.3 隔离测试；Alpha.3 另完成宿主启动及设置页、认证弹窗验收。未验证真实服务授权。
 
 ```sh
 dsh plugin --profile web add huayu-yuandian-legal-data@0.1.9
