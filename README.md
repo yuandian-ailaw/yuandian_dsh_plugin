@@ -6,7 +6,7 @@
 
 `huayu-yuandian-legal-data` 将[元典开放平台](https://open.chineselaw.com/)的聚合 MCP 入口接入 DeepSeek Harness，并随包提供法规、案例、企业和证券合规 4 个官方 Skill。
 
-候选版本（尚未发布）：`0.1.10`。兼容 DeepSeek Harness `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.2.3-alpha.4`，要求 Node.js `>=24.9.0`。
+当前版本：`0.1.10`。兼容 DeepSeek Harness `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.2.3-alpha.4`，要求 Node.js `>=24.9.0`。
 
 项目原创代码采用 MIT License；随包 Skill 和品牌 Logo 使用单独授权，不属于 MIT License。完整边界见 [LICENSES.md](./LICENSES.md)。
 
