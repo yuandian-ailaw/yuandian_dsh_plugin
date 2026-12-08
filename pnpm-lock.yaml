@@ -12,7 +12,7 @@ importers:
   .:
     dependencies:
       '@deepseek-ai/dsh':
-        specifier: '>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3'
+        specifier: '>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.2.3-alpha.4'
         version: 0.2.2-rc.1(6379abe8632e48b6f5c30d1cd4748442)
       '@deepseek-ai/schemastery':
         specifier: 3.19.0
