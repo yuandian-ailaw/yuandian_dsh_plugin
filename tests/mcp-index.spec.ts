@@ -22,14 +22,21 @@ async function flush(): Promise<void> {
 describe('MCP OAuth 启动信号', () => {
   beforeEach(() => { vi.clearAllMocks() })
 
-  it('新授权尝试不会被旧尝试锁住，并只清理已完成的当前尝试', async () => {
+  it('显式严格模式仍在初始连接失败时拒绝启动', async () => {
+    startConnection.mockReturnValue({ ready: Promise.resolve({ error: new Error('Connection closed') }) })
+    const ctx = { effect: vi.fn() } as unknown as Context
+    await expect(registerMcpBridge(ctx, resolveConfig({ failOnStartupError: true })))
+      .rejects.toThrow('Connection closed')
+  })
+
+  it.each([{}, { error: new Error('Connection closed') }])('启动结果 %o：新授权尝试不会被旧尝试锁住，并只清理已完成的当前尝试', async (outcome) => {
     const first = deferred()
     const second = deferred()
     const requestOAuth = vi.fn()
       .mockReturnValueOnce(first.promise)
       .mockReturnValueOnce(second.promise)
     startConnection.mockReturnValue({
-      ready: Promise.resolve({}),
+      ready: Promise.resolve(outcome),
       requestOAuth,
       restart: vi.fn(async () => {}),
       dispose: vi.fn(async () => {}),

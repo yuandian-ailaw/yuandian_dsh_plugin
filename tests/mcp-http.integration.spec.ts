@@ -83,11 +83,12 @@ function harness(apiKey?: string) {
 }
 
 describe('Streamable HTTP 假服务集成', () => {
-  it('新版 Cordis 事件驱动无凭据待机、Key 连接、移除及插件卸载', async () => {
+  it.each([undefined, 'invalid-test-key'])('初始 Key %s：新版 Cordis 事件驱动无凭据待机、Key 连接、移除及插件卸载', async (initialKey) => {
     const fake = await fakeMcpHttpServer()
     const ctx = new Context()
     cleanups.push(() => ctx.fiber.dispose())
     const values = new Map<string, string>()
+    if (initialKey !== undefined) values.set('YUANDIAN_API_KEY', initialKey)
     const definitions = new Map<string, ToolDefinition>()
     const skills = new Set<string>()
     ctx.provide('credentials', {

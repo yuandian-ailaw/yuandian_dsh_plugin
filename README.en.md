@@ -6,7 +6,7 @@ Source repository：[yuandian-ailaw/yuandian_dsh_plugin](https://github.com/yuan
 
 `huayu-yuandian-legal-data` connects the aggregated [Yuandian Open Platform](https://open.chineselaw.com/) MCP endpoint to DeepSeek Harness. It also bundles four official skills for PRC legislation, court cases, company data, and securities compliance.
 
-Current version: `0.1.11`. It supports DeepSeek Harness `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.2.3-alpha.4 || >=0.3.0-rc.2 <0.3.1-0 || 0.3.0-alpha.1` and requires Node.js `>=24.9.0`.
+Current version: `0.1.12`. It supports DeepSeek Harness `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.2.3-alpha.4 || >=0.3.0-rc.2 <0.3.1-0 || 0.3.0-alpha.1` and requires Node.js `>=24.9.0`.
 
 The original project code is MIT-licensed. The bundled skills and brand logo are separately licensed and are not covered by MIT. See [LICENSES.md](./LICENSES.md) before redistributing or modifying package contents.
 
@@ -25,13 +25,13 @@ The original project code is MIT-licensed. The bundled skills and brand logo are
 The development and validation baseline is DSH `0.2.2-rc.1`. The range admits subsequent candidates and the stable release in the same `0.2.2` series; range matching does not imply runtime validation. For DSH `0.2.1`, use plugin `0.1.7`. Within 0.2.3, only `0.2.3-alpha.3` and `0.2.3-alpha.4` are additionally admitted; that host requires Node.js `^24.22.3 || >=26.13.1`. Other 0.2.3 versions require reassessment. Isolated tests passed against RC.5 and Alpha.3; Alpha.3 host startup, settings page and authentication dialog were also checked. Installation, settings, authentication dialog and removal were verified on 0.3.0-rc.2 and 0.3.0-alpha.1. Live service authorization was not tested.
 
 ```sh
-dsh plugin --profile web add huayu-yuandian-legal-data@0.1.11
+dsh plugin --profile web add huayu-yuandian-legal-data@0.1.12
 ```
 
 Without a global Harness installation:
 
 ```sh
-npx @deepseek-ai/dsh@0.2.2-rc.1 plugin --profile web add huayu-yuandian-legal-data@0.1.11
+npx @deepseek-ai/dsh@0.2.2-rc.1 plugin --profile web add huayu-yuandian-legal-data@0.1.12
 ```
 
 ## Install from source
@@ -46,7 +46,7 @@ dsh plugin --profile web add /absolute/path/to/this-repository
 Install a maintainer-provided tarball with:
 
 ```sh
-dsh plugin --profile web add /absolute/path/to/huayu-yuandian-legal-data-0.1.11.tgz
+dsh plugin --profile web add /absolute/path/to/huayu-yuandian-legal-data-0.1.12.tgz
 ```
 
 ## Authentication
@@ -65,13 +65,15 @@ auth:
   timeoutMs: 300000
 httpTimeoutMs: 60000
 toolCallTimeoutMs: 60000
-failOnStartupError: true
+failOnStartupError: false
 reconnect:
   enabled: true
   initialDelayMs: 500
   maxDelayMs: 30000
   maxAttempts: 10
 ```
+
+If the initial MCP connection fails, the plugin stays active by default. In auto mode you can retry OAuth or update the API key without restarting DSH. Set `failOnStartupError: true` to require a successful startup.
 
 The OAuth callback listener binds only to `127.0.0.1`, validates the exact path and state, and adds restrictive browser security headers. Removing local authorization does not revoke a remote token when the provider does not advertise a revocation endpoint.
 

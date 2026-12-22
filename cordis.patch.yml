@@ -12,7 +12,7 @@
           timeoutMs: 300000
         httpTimeoutMs: 60000
         toolCallTimeoutMs: 60000
-        failOnStartupError: true
+        failOnStartupError: false
         reconnect:
           enabled: true
           initialDelayMs: 500

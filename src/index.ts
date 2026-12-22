@@ -39,7 +39,7 @@ export const Config = z.object({
   auth: Auth,
   httpTimeoutMs: z.number().min(1).default(60_000),
   toolCallTimeoutMs: z.number().min(1).default(60_000),
-  failOnStartupError: z.boolean().default(true),
+  failOnStartupError: z.boolean().default(false),
   reconnect: z.object({
     enabled: z.boolean().default(true),
     initialDelayMs: z.number().min(1).default(500),

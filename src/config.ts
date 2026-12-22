@@ -82,7 +82,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   }),
   httpTimeoutMs: 60_000,
   toolCallTimeoutMs: 60_000,
-  failOnStartupError: true,
+  failOnStartupError: false,
   reconnect: Object.freeze({
     enabled: true,
     initialDelayMs: 500,
